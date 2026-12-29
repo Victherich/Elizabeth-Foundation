@@ -957,6 +957,17 @@ const DashboardHome = () => {
               </MenuContent>
               <MenuIcon>🌐</MenuIcon>
             </MenuCard>
+
+
+
+            <MenuCard clickable onClick={() => router.push("/dashboard/upload-form-files")}>
+              <MenuContent>
+                <MenuTitle>Upload pdf forms
+                </MenuTitle>
+                {/* <MenuDesc>Create, View or Delete Payout Account Details</MenuDesc> */}
+              </MenuContent>
+              <MenuIcon>🎫</MenuIcon>
+            </MenuCard>
           </MenuGrid>
         </>
       )}
