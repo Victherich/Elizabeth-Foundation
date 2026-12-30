@@ -14,14 +14,14 @@ const EventsSection = () => {
       description: 'A special event celebrating nine years of Elizabeth Foundation SS impact, telling Elizabeth\'s story, introducing our 10-year vision, raising funds towards the Clinic Hub, and bringing supporters, partners and community members together.',
       borderColor: '#7f1d1d', // Deep burgundy tag/border
     },
-    {
-      date: '20 December 2026',
-      target: null,
-      title: "Children's Christmas & Community Celebration",
-      subtitle: 'A Day of Joy. A Day of Giving. A Day for Our Children.',
-      description: 'Christmas gifts for children, bouncing castle, games, music, dancing, entertainment, food and refreshments, community engagement, fun educational activities, surprise gifts and family activities.',
-      borderColor: '#c29b38', // Gold tag/border
-    },
+    // {
+    //   date: '20 December 2026',
+    //   target: null,
+    //   title: "Children's Christmas & Community Celebration",
+    //   subtitle: 'A Day of Joy. A Day of Giving. A Day for Our Children.',
+    //   description: 'Christmas gifts for children, bouncing castle, games, music, dancing, entertainment, food and refreshments, community engagement, fun educational activities, surprise gifts and family activities.',
+    //   borderColor: '#c29b38', // Gold tag/border
+    // },
     {
       date: '21 March 2027',
       target: null,

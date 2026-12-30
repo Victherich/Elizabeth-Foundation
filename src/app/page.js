@@ -53,7 +53,7 @@ export default function CompleteLandingPage() {
 <TeamSection/>
 <FounderSection/>
 <FounderMessageSection/>
-<FundraisingSection/>
+{/* <FundraisingSection/> */}
 <GallerySection/>
 <FoundationFormsSection/>
 <ReviewsSection/>

@@ -22,7 +22,15 @@ const ContactUsSection = () => {
             <IconBox>📍</IconBox>
             <CardContent>
               <CardLabel>ADDRESS</CardLabel>
-              <CardText>Elizabeth Foundation SS Clinic Hub, Oluyole, Ibadan, Oyo State</CardText>
+              <CardText>Ibadan branch: Orogun, Off Ul Road. Ibadan. Oyo State</CardText>
+            </CardContent>
+          </InfoCard>
+
+           <InfoCard>
+            <IconBox>📍</IconBox>
+            <CardContent>
+              <CardLabel>ADDRESS</CardLabel>
+              <CardText>Lagos Branch: 4 Barrister Lloyds Crescent. Agungi, Lekki. Lagos State.</CardText>
             </CardContent>
           </InfoCard>
 

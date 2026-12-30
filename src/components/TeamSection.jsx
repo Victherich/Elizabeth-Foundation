@@ -13,13 +13,13 @@ const TeamSection = () => {
       bio: 'British-qualified barrister with a strong foundation in international legal practice and a commitment to judicial excellence. Human Rights Law Advocate since 2017, Deputy Secretary of APC UK Caucus, and Stakeholder APC Oyo State South East & North (Ward 2 Oranyan, Ibadan). She established Elizabeth Foundation SS in memory of her daughter Elizabeth, and has personally funded and led the Foundation’s community programmes across Nigeria for nine years.',
       image: '/im5.jpg', // Replace with your actual image path
     },
-    {
-      role: 'Project Manager',
-      name: 'Oluwasefunmi Omotosho Adedeji',
-      subtitle: 'Therapist, Food Technologist & Advocate',
-      bio: 'Oluwasefunmi Omotosho Adedeji is a passionate therapist, Food Technologist, and advocate for women’s growth and mental well-being. She is the CEO of Collegio Edutech Solutions and the founder of We-Listen, a platform dedicated to providing emotional support, mental health awareness, and safe spaces for people to be heard and understood. Driven by a deep passion for helping others thrive, she is committed to empowering women to see possibilities beyond the walls of their homes — supporting women in rediscovering themselves, pursuing their dreams, and building meaningful careers. She is also deeply passionate about raising confident and purposeful girls. Beyond her professional work, Oluwasefunmi is a devoted wife and a proud mother of two boys.',
-      image: '/im6.png', // Replace with your actual image path
-    },
+    // {
+    //   role: 'Project Manager',
+    //   name: 'Oluwasefunmi Omotosho Adedeji',
+    //   subtitle: 'Therapist, Food Technologist & Advocate',
+    //   bio: 'Oluwasefunmi Omotosho Adedeji is a passionate therapist, Food Technologist, and advocate for women’s growth and mental well-being. She is the CEO of Collegio Edutech Solutions and the founder of We-Listen, a platform dedicated to providing emotional support, mental health awareness, and safe spaces for people to be heard and understood. Driven by a deep passion for helping others thrive, she is committed to empowering women to see possibilities beyond the walls of their homes — supporting women in rediscovering themselves, pursuing their dreams, and building meaningful careers. She is also deeply passionate about raising confident and purposeful girls. Beyond her professional work, Oluwasefunmi is a devoted wife and a proud mother of two boys.',
+    //   image: '/im6.png', // Replace with your actual image path
+    // },
     {
       role: 'Clinical Consultant',
       name: 'Nwokoma Omolola Folake',
