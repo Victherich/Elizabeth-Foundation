@@ -1,7 +1,6 @@
 
 
 
-
 // "use client";
 
 // import { useEffect, useState } from "react";
@@ -334,59 +333,6 @@
 //   }
 // `;
 
-// // 🔹 Compression utility function
-// const compressImage = (file, maxSizeKB = 100) => {
-//   return new Promise((resolve, reject) => {
-//     if (!file) return reject(new Error("No file provided"));
-
-//     const reader = new FileReader();
-
-//     reader.onload = (e) => {
-//       const img = document.createElement("img");
-//       img.src = e.target.result;
-
-//       img.onload = () => {
-//         const canvas = document.createElement("canvas");
-//         const MAX_WIDTH = 800;
-//         const scaleSize = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
-
-//         canvas.width = img.width * scaleSize;
-//         canvas.height = img.height * scaleSize;
-
-//         const ctx = canvas.getContext("2d");
-//         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-//         let quality = 0.7;
-
-//         const compressLoop = () => {
-//           canvas.toBlob(
-//             (blob) => {
-//               if (!blob) return reject(new Error("Compression failed"));
-
-//               const sizeKB = blob.size / 1024;
-//               if (sizeKB <= maxSizeKB || quality <= 0.1) {
-//                 resolve(blob);
-//               } else {
-//                 quality -= 0.1;
-//                 compressLoop();
-//               }
-//             },
-//             "image/jpeg",
-//             quality
-//           );
-//         };
-
-//         compressLoop();
-//       };
-
-//       img.onerror = () => reject(new Error("Image load failed"));
-//     };
-
-//     reader.onerror = () => reject(new Error("File reading failed"));
-//     reader.readAsDataURL(file);
-//   });
-// };
-
 // export default function AnnouncementsCrudPage() {
 //   const [announcements, setAnnouncements] = useState([]);
 //   const [loading, setLoading] = useState(true);
@@ -461,6 +407,18 @@
 //     const file = e.target.files[0];
 //     if (!file) return;
 
+//     // Check if file size exceeds 2MB (2 * 1024 * 1024 bytes)
+//     const MAX_SIZE_BYTES = 2 * 1024 * 1024;
+//     if (file.size > MAX_SIZE_BYTES) {
+//       Swal.fire({
+//         icon: "warning",
+//         title: "File Too Large",
+//         text: "The maximum allowed file size is 2MB. Please select a smaller image.",
+//       });
+//       e.target.value = ""; // Reset file input
+//       return;
+//     }
+
 //     setImageFile(file);
 //     setImagePreview(URL.createObjectURL(file));
 //     setExistingImageUrl("");
@@ -476,7 +434,7 @@
 //   const handleSaveAnnouncement = async (e) => {
 //     e.preventDefault();
 //     if (!titleInput.trim()) {
-//       return Swal.fire("Validation", "Please enter an announcement title.", "warning");
+//       return Swal.fire("Validation", "Please enter a title.", "warning");
 //     }
 
 //     try {
@@ -489,10 +447,8 @@
 //       let finalImageUrl = existingImageUrl;
 
 //       if (imageFile) {
-//         const compressedBlob = await compressImage(imageFile, 100);
-
 //         const data = new FormData();
-//         data.append("file", compressedBlob, "announcement.jpg");
+//         data.append("file", imageFile);
 //         data.append("upload_preset", "bees_interior");
 //         data.append("folder", "announcements_elizabeth_foundation");
 
@@ -524,20 +480,20 @@
 //         const docRef = doc(db, "announcements", editingId);
 //         await updateDoc(docRef, payload);
 //         Swal.close();
-//         Swal.fire("Updated!", "Announcement updated successfully.", "success");
+//         Swal.fire("Updated!", "Updated successfully.", "success");
 //       } else {
 //         await addDoc(collection(db, "announcements"), {
 //           ...payload,
 //           createdAt: serverTimestamp(),
 //         });
 //         Swal.close();
-//         Swal.fire("Success!", "Announcement posted successfully.", "success");
+//         Swal.fire("Success!", "Announcement added successfully.", "success");
 //       }
 //       closeModal();
 //       fetchAnnouncements();
 //     } catch (error) {
 //       Swal.close();
-//       Swal.fire("Error", error.message || "Could not save announcement.", "error");
+//       Swal.fire("Error", error.message || "Could not save.", "error");
 //     }
 //   };
 
@@ -648,17 +604,11 @@
 //                 value={messageInput} 
 //                 onChange={(e) => setMessageInput(e.target.value)} 
 //               />
-//               <StyledInput 
-//                 type="text" 
-//                 placeholder="Optional Target URL / Link (e.g. /shop)" 
-//                 value={linkInput} 
-//                 onChange={(e) => setLinkInput(e.target.value)} 
-//               />
 
 //               {/* 🌟 Announcement Image Upload & Preview Field */}
 //               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
 //                 <label style={{ fontSize: "0.85rem", fontWeight: "700", color: "#333" }}>
-//                   Announcement Image
+//                   Announcement Image (Max 2MB)
 //                 </label>
 //                 <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
 //                   <input 
@@ -693,6 +643,10 @@
 //     </Container>
 //   );
 // }
+
+
+
+
 
 
 
@@ -1045,6 +999,11 @@ export default function AnnouncementsCrudPage() {
   const [imagePreview, setImagePreview] = useState("");
   const [existingImageUrl, setExistingImageUrl] = useState("");
 
+  // Video States for Announcement
+  const [videoFile, setVideoFile] = useState(null);
+  const [videoPreview, setVideoPreview] = useState("");
+  const [existingVideoUrl, setExistingVideoUrl] = useState("");
+
   const fetchAnnouncements = async () => {
     try {
       setLoading(true);
@@ -1073,6 +1032,9 @@ export default function AnnouncementsCrudPage() {
     setImageFile(null);
     setImagePreview("");
     setExistingImageUrl("");
+    setVideoFile(null);
+    setVideoPreview("");
+    setExistingVideoUrl("");
     setIsModalOpen(true);
   };
 
@@ -1084,6 +1046,9 @@ export default function AnnouncementsCrudPage() {
     setExistingImageUrl(item.image || "");
     setImagePreview(item.image || "");
     setImageFile(null);
+    setExistingVideoUrl(item.video || "");
+    setVideoPreview(item.video || "");
+    setVideoFile(null);
     setIsModalOpen(true);
   };
 
@@ -1095,6 +1060,9 @@ export default function AnnouncementsCrudPage() {
     setImageFile(null);
     setImagePreview("");
     setExistingImageUrl("");
+    setVideoFile(null);
+    setVideoPreview("");
+    setExistingVideoUrl("");
     setEditingId(null);
   };
 
@@ -1124,6 +1092,34 @@ export default function AnnouncementsCrudPage() {
     setImageFile(null);
     setImagePreview("");
     setExistingImageUrl("");
+  };
+
+  const handleVideoChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Check if video size exceeds 25MB (25 * 1024 * 1024 bytes)
+    const MAX_VIDEO_SIZE_BYTES = 25 * 1024 * 1024;
+    if (file.size > MAX_VIDEO_SIZE_BYTES) {
+      Swal.fire({
+        icon: "warning",
+        title: "Video Too Large",
+        text: "The maximum allowed video size is 25MB. Please select a smaller video.",
+      });
+      e.target.value = ""; // Reset file input
+      return;
+    }
+
+    setVideoFile(file);
+    setVideoPreview(URL.createObjectURL(file));
+    setExistingVideoUrl("");
+    e.target.value = "";
+  };
+
+  const handleRemoveVideo = () => {
+    setVideoFile(null);
+    setVideoPreview("");
+    setExistingVideoUrl("");
   };
 
   const handleSaveAnnouncement = async (e) => {
@@ -1164,11 +1160,37 @@ export default function AnnouncementsCrudPage() {
         finalImageUrl = result.secure_url;
       }
 
+      let finalVideoUrl = existingVideoUrl;
+
+      if (videoFile) {
+        const videoData = new FormData();
+        videoData.append("file", videoFile);
+        videoData.append("upload_preset", "bees_interior");
+        videoData.append("folder", "announcements_elizabeth_foundation");
+
+        const videoRes = await fetch(
+          "https://api.cloudinary.com/v1_1/aqxyleoh/video/upload",
+          {
+            method: "POST",
+            body: videoData,
+          }
+        );
+
+        const videoResult = await videoRes.json();
+
+        if (!videoRes.ok) {
+          throw new Error(videoResult.error?.message || "Video upload failed");
+        }
+
+        finalVideoUrl = videoResult.secure_url;
+      }
+
       const payload = {
         title: titleInput,
         message: messageInput,
         link: linkInput,
         image: finalImageUrl,
+        video: finalVideoUrl,
       };
 
       if (editingId) {
@@ -1256,6 +1278,11 @@ export default function AnnouncementsCrudPage() {
                   <img src={item.image} alt={item.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>
               )}
+              {item.video && (
+                <div style={{ width: "100%", height: "140px", overflow: "hidden", borderRadius: "8px 8px 0 0" }}>
+                  <video src={item.video} controls style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                </div>
+              )}
               <CardHeader>
                 <AnnouncementName>
                   {item.title ? item.title.charAt(0).toUpperCase() + item.title.slice(1) : ""}
@@ -1318,6 +1345,33 @@ export default function AnnouncementsCrudPage() {
                       <button 
                         type="button" 
                         onClick={handleRemoveImage}
+                        style={{ position: "absolute", top: 0, right: 0, background: "red", color: "white", border: "none", fontSize: "10px", cursor: "pointer", padding: "2px 4px" }}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 🌟 Announcement Video Upload & Preview Field */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "0.85rem", fontWeight: "700", color: "#333" }}>
+                  Announcement Video (Max 25MB)
+                </label>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                  <input 
+                    type="file" 
+                    accept="video/*" 
+                    onChange={handleVideoChange} 
+                    style={{ fontSize: "0.85rem" }}
+                  />
+                  {videoPreview && (
+                    <div style={{ position: "relative", width: "80px", height: "50px", borderRadius: "6px", overflow: "hidden", border: "1px solid #ccc" }}>
+                      <video src={videoPreview} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <button 
+                        type="button" 
+                        onClick={handleRemoveVideo}
                         style={{ position: "absolute", top: 0, right: 0, background: "red", color: "white", border: "none", fontSize: "10px", cursor: "pointer", padding: "2px 4px" }}
                       >
                         ✕

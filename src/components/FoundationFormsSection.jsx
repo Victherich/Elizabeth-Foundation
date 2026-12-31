@@ -114,6 +114,40 @@ const FoundationFormsSection = () => {
               </DownloadButton> */}
             </CardButtonsRow>
           </FormCard>
+
+      {/* Card 2: Volunteer, Workshop Training & Referral Form */}
+          <FormCard variant="gold">
+            <CardHeader>
+              <IconBox variant="gold">🤝</IconBox>
+              <div>
+                <CardTitle>Volunteer, Workshop Training &amp; Referral Form</CardTitle>
+                <CardSubtitle>Ibadan (Oyo State) &amp; Lagos Branches — EFSS Clinical Hub &amp; Workshop</CardSubtitle>
+              </div>
+            </CardHeader>
+
+            <CardBody>
+              Apply to volunteer, enroll in an EFSS workshop training program, or submit an official NGO or government agency referral governed by CAMA 2020, Child Rights Act &amp; NDPA 2023.
+            </CardBody>
+
+            <SectionsTitle>FORM SECTIONS</SectionsTitle>
+            <SectionsList>
+              <li>Section 1: Application / Referral Category &amp; Preferred Branch</li>
+              <li>Section 2: Applicant / Trainee / Referred Person Details</li>
+              <li>Section 3: Volunteer Role or EFSS Workshop Training Details</li>
+              <li>Section 4: NGO / Government Agency Referral (If Applicable)</li>
+              <li>Section 5: Legal Declarations &amp; Safeguarding Agreement (Nigeria)</li>
+              <li>Section 6: Execution, Consent &amp; Official Approval</li>
+            </SectionsList>
+
+            <CardButtonsRow>
+              <OpenButton
+                onClick={() => router.push('/volunteer-referral-form')}
+                style={{ cursor: 'pointer' }}
+              >
+                Open Form
+              </OpenButton>
+            </CardButtonsRow>
+          </FormCard>
         </FormsGrid>
 
         {/* Bottom Comprehensive Banner */}

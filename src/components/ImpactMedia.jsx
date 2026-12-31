@@ -492,6 +492,26 @@ const Loading = styled.div`
   font-weight: 600;
 `;
 
+
+const YouTubeLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: ${White};
+  background: ${ThemeGradient};
+  text-decoration: none;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+`;
+
+
+
 function ImpactItem({ item, onReadMore, isCopy }) {
   const textRef = useRef(null);
   const [isLong, setIsLong] = useState(false);
@@ -519,6 +539,18 @@ function ImpactItem({ item, onReadMore, isCopy }) {
         >
           Read more
         </ReadMore>
+
+        {item.youtubeLink && (
+          <YouTubeLink
+            href={item.youtubeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={isCopy ? -1 : 0}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            ▶ Watch on YouTube
+          </YouTubeLink>
+        )}
       </CardBody>
     </Card>
   );

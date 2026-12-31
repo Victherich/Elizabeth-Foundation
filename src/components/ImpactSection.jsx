@@ -147,6 +147,16 @@ const ImpactSection = () => {
                         <img src={item.url} alt="Impact Media" />
                       )}
                       <MediaCaption>{item.description}</MediaCaption>
+
+                      {item.youtubeLink && (
+                        <YouTubeLink
+                          href={item.youtubeLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          ▶ Watch on YouTube
+                        </YouTubeLink>
+                      )}
                     </MediaCard>
                   ))}
                 </MediaGrid>
@@ -454,5 +464,27 @@ const ViewLink = styled.span`
   span {
     display: inline-block;
     transition: transform 0.2s ease;
+  }
+`;
+
+
+
+const YouTubeLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 12px 12px;
+  padding: 6px 10px;
+  width: fit-content;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #611317;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.9;
   }
 `;

@@ -26,6 +26,7 @@ import ReviewsSection from '@/components/ReviewsSection';
 import AnnouncementsSection from '@/components/AnnouncementsSection';
 import PurchaseEventTickets from '@/components/PurchaseEventTickets';
 import DonateCampaigns from '@/components/DonateCampaigns';
+import VolunteerReferralForm from '@/components/VolunteerReferralForm';
 
 
 
@@ -43,6 +44,7 @@ export default function CompleteLandingPage() {
     <AnnouncementsSection/>
     <PurchaseEventTickets/>
     <DonateCampaigns/>
+    {/* <VolunteerReferralForm/> */}
 <BlueBirdMemorial/>
 <StorySection/>
 <ImpactSection/>
